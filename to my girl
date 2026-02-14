@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>For Nada 💘</title>
+<style>
+    body {
+        margin: 0;
+        height: 100vh;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        background: linear-gradient(135deg, #ff758c, #ff7eb3);
+        font-family: Arial, sans-serif;
+        overflow: hidden;
+        text-align: center;
+    }
+
+    .box {
+        background: white;
+        padding: 40px;
+        border-radius: 25px;
+        box-shadow: 0 15px 30px rgba(0,0,0,0.2);
+    }
+
+    h1 {
+        margin-bottom: 25px;
+        color: #ff4d6d;
+        line-height: 1.4;
+    }
+
+    p {
+        font-size: 18px;
+        margin-bottom: 25px;
+        color: #444;
+    }
+
+    button {
+        padding: 12px 25px;
+        margin: 10px;
+        border: none;
+        border-radius: 30px;
+        font-size: 18px;
+        cursor: pointer;
+        transition: 0.3s;
+    }
+
+    #yes {
+        background-color: #ff4d6d;
+        color: white;
+        transform: scale(1);
+    }
+
+    #no {
+        background-color: #ccc;
+        position: relative;
+    }
+</style>
+</head>
+<body>
+
+<div class="box">
+    <h1>
+        Nada 💖<br>
+        You're the most beautiful girl I've ever laid my eyes on
+    </h1>
+    <p>Will you be my Valentine?</p>
+    <button id="yes">Yes 😍</button>
+    <button id="no">No 😅</button>
+</div>
+
+<script>
+    const noBtn = document.getElementById("no");
+    const yesBtn = document.getElementById("yes");
+
+    let scale = 1;
+
+    noBtn.addEventListener("mouseover", () => {
+        const x = Math.floor(Math.random() * (window.innerWidth - 100));
+        const y = Math.floor(Math.random() * (window.innerHeight - 50));
+        noBtn.style.position = "absolute";
+        noBtn.style.left = x + "px";
+        noBtn.style.top = y + "px";
+
+        scale += 0.2;
+        yesBtn.style.transform = "scale(" + scale + ")";
+    });
+
+    yesBtn.addEventListener("click", () => {
+        document.body.innerHTML = `
+            <div style="display:flex;justify-content:center;align-items:center;height:100vh;background:#ff4d6d;color:white;font-size:32px;text-align:center;flex-direction:column;">
+                YAYYYY 😍❤️<br>
+                Nada, you just made me the happiest man alive 💘<br>
+                I love you more every day 🌹
+            </div>
+        `;
+    });
+</script>
+
+</body>
+</html>
